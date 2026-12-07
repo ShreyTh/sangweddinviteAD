@@ -6,8 +6,11 @@ import Curtain from "./reveals/Curtain.jsx";
 import Lotus from "./reveals/Lotus.jsx";
 import Knot from "./reveals/Knot.jsx";
 import Mehendi from "./reveals/Mehendi.jsx";
+import Scratch from "./reveals/Scratch.jsx";
 
-const REVEALS = { curtain: Curtain, lotus: Lotus, knot: Knot, mehendi: Mehendi };
+const REVEALS = { scratch: Scratch, curtain: Curtain, lotus: Lotus, knot: Knot, mehendi: Mehendi };
+// these hide the date behind themselves; the others reveal it beneath once done
+const COVERS = new Set([Scratch, Curtain]);
 
 function DateBlock({ event }) {
   return (
@@ -25,7 +28,7 @@ function DateBlock({ event }) {
 
 export default function Countdown({ event }) {
   const type = new URLSearchParams(location.search).get("reveal") || wedding.dateReveal;
-  const Reveal = REVEALS[type] || Curtain;
+  const Reveal = REVEALS[type] || Scratch;
   const [done, setDone] = useState(false);
   const [now, setNow] = useState(Date.now());
   useEffect(() => {
@@ -47,11 +50,11 @@ export default function Countdown({ event }) {
     <section className={`save-date${done ? " revealed" : ""}`}>
       <div className="arch-card">
         <p className="eyebrow">Save the date</p>
-        {/* the curtain hides the date behind itself; the others reveal it beneath */}
-        <Reveal done={done} onDone={() => setDone(true)}>{done && date}</Reveal>
+        {/* the scratch card sits on top of the date from the start; the curtain draws it in as it parts */}
+        <Reveal done={done} onDone={() => setDone(true)}>{(done || Reveal === Scratch) && date}</Reveal>
         {done && (
           <div className="reveal" aria-live="polite">
-            {Reveal !== Curtain && date}
+            {!COVERS.has(Reveal) && date}
             {ms > 0 ? (
               <div className="countdown" style={{ "--d": 5 }} aria-label="Time until the wedding">
                 {parts.map(([n, l]) => (

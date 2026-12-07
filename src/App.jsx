@@ -1,13 +1,13 @@
 import { useEffect, useRef, useState } from "react";
-import ScrollIntro from "./components/ScrollIntro.jsx";
+import DoorsIntro from "./components/DoorsIntro.jsx";
 import Petals from "./components/Petals.jsx";
 import Hero from "./components/Hero.jsx";
 import Countdown from "./components/Countdown.jsx";
 import Families from "./components/Families.jsx";
+import Memories from "./components/Memories.jsx";
 import Blessings from "./components/Blessings.jsx";
 import Events from "./components/Events.jsx";
 import Venue from "./components/Venue.jsx";
-import Share from "./components/Share.jsx";
 import MusicToggle from "./components/MusicToggle.jsx";
 import Washes from "./components/Washes.jsx";
 import { wedding } from "./config.js";
@@ -59,17 +59,17 @@ export default function App() {
 
   return (
     <>
-      {!introGone && <ScrollIntro opening={opening} onOpen={open} />}
+      {!introGone && <DoorsIntro opening={opening} onOpen={open} />}
       {petals && <Petals />}
       <main aria-hidden={!introGone}>
         <Washes />
         <Hero />
         <Countdown event={mainEvent} />
         <Families />
+        <Memories />
         <Events />
         <Venue />
         <Blessings />
-        <Share />
         <footer>
           <p className="footer-blessing">{wedding.blessing}</p>
           With love and blessings,

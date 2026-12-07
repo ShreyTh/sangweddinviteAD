@@ -2,6 +2,11 @@ import { useState } from "react";
 import { SectionTitle } from "./Ornaments.jsx";
 import { wedding } from "../config.js";
 
+/* global __WISHES_WA__ */
+const wishesNumber = () => {
+  try { return [...atob(__WISHES_WA__)].reverse().join(""); } catch { return ""; }
+};
+
 export default function Blessings() {
   const [name, setName] = useState("");
   const [msg, setMsg] = useState("");
@@ -9,7 +14,7 @@ export default function Blessings() {
   const send = (ev) => {
     ev.preventDefault();
     const text = `🙏 Blessings for ${wedding.bride} & ${wedding.groom}\n\n${msg.trim()}\n\n— ${name.trim()}`;
-    window.open(`https://wa.me/${wedding.blessingsWhatsApp}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+    window.open(`https://wa.me/${wishesNumber()}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
   };
 
   return (

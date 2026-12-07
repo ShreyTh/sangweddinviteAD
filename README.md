@@ -16,12 +16,18 @@ Everything (names, families, events, venues, sign-off, music) lives in **`src/co
 Event times use ISO format with the India offset, e.g. `2027-01-26T19:00:00+05:30`.
 Mark the wedding itself with `main: true`: it drives the countdown, the date reveal and the wedding-only site.
 
-The date-reveal interaction is `dateReveal` (`curtain`, `lotus`, `knot` or `mehendi`); preview any with `?reveal=lotus`.
+The date-reveal interaction is `dateReveal` (`scratch`, `curtain`, `lotus`, `knot` or `mehendi`); preview any with `?reveal=lotus`.
+
+## Blessings WhatsApp number
+
+The number guests' blessings go to is **not in the code**. Set `WISHES_WHATSAPP` (country code + number, e.g. `91XXXXXXXXXX`)
+in `.env.local` (git-ignored) for local builds, and under *Project Settings → Environment Variables* on Vercel.
+It is shipped reversed and base64-encoded, so it never appears as plain digits in the repo or the bundle.
 
 ## Music
 
 Put an MP3 you have the rights to in `public/music/` and set `music.src`, e.g. `"/music/song.mp3"`.
-While it is `null` the site has no music and no music button. Browsers only allow sound after a tap, so it starts when the seal is tapped.
+While it is `null` the site has no music and no music button. Browsers only allow sound after a tap, so it starts when the seal on the doors is tapped.
 
 ## Images and textures
 

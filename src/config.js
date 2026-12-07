@@ -12,24 +12,21 @@ const details = {
   invocation:
     "With the divine blessings of *Lord Shree Swaminarayan* and *Jeevanpran Swamibapa*, we joyfully invite you to celebrate the wedding of",
 
+  // `grandparents` (with `grandRelation`) and `city` are optional lines under the parents.
   families: [
     {
       side: "The Bride",
       name: "Anjali",
       relation: "Daughter of",
-      // placeholder — replace with real names
-      parents: "Mrs. & Mr. Rajesh Thakkar",
-      grandRelation: "Granddaughter of",
-      grandparents: "Smt. & Shri Ramanlal Thakkar",
+      parents: "Shri Hardik Vadilal Thakkar & Smt. Rekhaben Thakkar",
+      city: "Ahmedabad",
     },
     {
       side: "The Groom",
       name: "Dipen",
       relation: "Son of",
-      // placeholder — replace with real names
-      parents: "Mrs. & Mr. Mahesh Shah",
-      grandRelation: "Grandson of",
-      grandparents: "Smt. & Shri Kantilal Shah",
+      parents: "Late Shri Bhaveshbhai Lalchandbhai Raithatha & Smt. Aartiben Raithatha",
+      city: "Rajkot",
     },
   ],
   message: "Your presence and blessings will make this celebration complete.",
@@ -53,29 +50,29 @@ const details = {
   // `main: true` marks the wedding itself (used for the countdown and the hero date).
   // `icon`: mehendi | haldi | sangeet | wedding | reception | puja
   // `venue`: key from `venues` above, or `place` for anywhere else
+  // `art`: watercolour illustration — mandvo | haldi | sangeet | wedding (src/assets/events)
   // `swatches`: dress-code colour dots
   // All times, and the 25 Jan date for Janoi / Haldi & Mehendi, are placeholders — confirm before sharing.
   events: [
-    { name: "Janoi", icon: "puja", start: "2027-01-25T08:00:00+05:30", hours: 3, venue: "gandhi", note: "Yagnopavit sanskar of Shrey, the bride's brother" },
-    { name: "Haldi & Mehendi", icon: "haldi", start: "2027-01-25T12:00:00+05:30", hours: 4, venue: "gandhi", note: "" },
-    { name: "Sangeet & Garba", icon: "sangeet", start: "2027-01-25T19:00:00+05:30", hours: 4, venue: "gandhi", note: "" },
-    { name: "Wedding", icon: "wedding", start: "2027-01-26T19:00:00+05:30", hours: 5, venue: "viva", note: "", main: true },
+    { name: "Janoi", icon: "puja", art: "mandvo", start: "2027-01-25T08:00:00+05:30", hours: 3, venue: "gandhi", note: "Yagnopavit sanskar of Shrey, the bride's brother" },
+    { name: "Haldi & Mehendi", icon: "haldi", art: "haldi", start: "2027-01-25T12:00:00+05:30", hours: 4, venue: "gandhi", note: "" },
+    { name: "Sangeet & Garba", icon: "sangeet", art: "sangeet", start: "2027-01-25T19:00:00+05:30", hours: 4, venue: "gandhi", note: "" },
+    { name: "Wedding", icon: "wedding", art: "wedding", start: "2027-01-26T19:00:00+05:30", hours: 5, venue: "viva", note: "", main: true },
   ],
 
-  // How guests reveal the wedding date: "curtain" | "lotus" | "knot" | "mehendi"
+  // How guests reveal the wedding date: "scratch" | "curtain" | "lotus" | "knot" | "mehendi"
   // (preview any with ?reveal=lotus in the URL)
-  dateReveal: "curtain",
+  dateReveal: "scratch",
 
-  // Guests' blessings open in WhatsApp addressed to this number
-  // (country code + number, digits only, e.g. "919876543210"). Leave empty to let them pick a chat.
-  blessingsWhatsApp: "",
+  // Guests' blessings open in WhatsApp addressed to the number in the WISHES_WHATSAPP env variable
+  // (.env.local locally, Project Settings on Vercel). Kept out of the code on purpose.
 
   signoff: "The Thakkar Family",
 
   music: {
     // Put your MP3 in /public/music/ and set e.g. "/music/song.mp3".
     // While null, the site has no music and no music button.
-    src: "/music/sajna.mp3",
+    src: "/music/vela-milan-ni.m4a",
   },
 };
 

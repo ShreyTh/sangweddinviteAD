@@ -21,6 +21,7 @@ export default function Families() {
                   <p className="who">{f.grandparents}</p>
                 </>
               )}
+              {f.city && <p className="family-city">{f.city}</p>}
             </article>
           ))}
         </div>
