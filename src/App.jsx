@@ -45,6 +45,24 @@ export default function App() {
     else startMusic();
   };
 
+  // pause when the guest switches apps or locks the phone; resume when they come back
+  const resumeOnReturn = useRef(false);
+  useEffect(() => {
+    const onVisibility = () => {
+      if (document.hidden && playing) {
+        getPlayer().pause();
+        setPlaying(false);
+        resumeOnReturn.current = true;
+      } else if (!document.hidden && resumeOnReturn.current) {
+        resumeOnReturn.current = false;
+        startMusic();
+      }
+    };
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => document.removeEventListener("visibilitychange", onVisibility);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [playing]);
+
   const open = () => {
     if (opening) return;
     setOpening(true);

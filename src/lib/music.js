@@ -3,30 +3,26 @@ export function createFilePlayer(src) {
   audio.loop = true;
   audio.preload = "auto";
   const volume = 0.6;
-  let fade;
-
-  // ramp volume smoothly instead of starting/stopping abruptly
-  const fadeTo = (target, ms, done) => {
-    clearInterval(fade);
-    const step = (target - audio.volume) / (ms / 50);
-    fade = setInterval(() => {
-      const next = audio.volume + step;
-      if ((step >= 0 && next >= target) || (step < 0 && next <= target)) {
-        audio.volume = target;
-        clearInterval(fade);
-        done?.();
-      } else audio.volume = next;
-    }, 50);
-  };
+  let raf = 0;
 
   return {
     async play() {
+      cancelAnimationFrame(raf);
       audio.volume = 0;
       await audio.play();
-      fadeTo(volume, 2000);
+      // gentle fade-in where the browser allows it (iPhones ignore volume and simply play at full level)
+      const t0 = performance.now();
+      const step = () => {
+        const k = Math.min(1, (performance.now() - t0) / 2000);
+        audio.volume = k * volume;
+        if (k < 1 && !audio.paused) raf = requestAnimationFrame(step);
+      };
+      raf = requestAnimationFrame(step);
     },
+    // stop at once: a fade-out relies on audio.volume, which iPhones don't let websites change
     pause() {
-      fadeTo(0, 500, () => audio.pause());
+      cancelAnimationFrame(raf);
+      audio.pause();
     },
   };
 }
